@@ -15,7 +15,7 @@ WITH index_meta AS (
             m.name AS table_name,
             il.name AS index_name,
             il."unique" AS is_unique,
-            il.origin AS origin,
+            il.origin,
             ii.name AS col_name,
             ii.seqno
         FROM sqlite_master AS m
