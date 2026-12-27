@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a false positive, false negative, or syntax error in a diagnostic query.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: dialect
+    attributes:
+      label: Database Engine
+      options:
+        - PostgreSQL 14+
+        - SQLite 3.x
+    validations:
+      required: true
+  - type: input
+    id: query_file
+    attributes:
+      label: Query File
+      placeholder: sql/sqlite/missing_fk_indexes.sql
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Minimal Schema & Reproduction
+    validations:
+      required: true

@@ -1,0 +1,25 @@
+name: Maintenance Check
+
+on:
+  schedule:
+    - cron: "41 5 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run SQLite test harness
+        run: python3 tests/run_sqlite_tests.py
+      - name: Lint SQL diagnostics
+        run: |
+          python -m pip install sqlfluff
+          sqlfluff lint sql/postgres --dialect postgres
+          sqlfluff lint sql/sqlite --dialect sqlite

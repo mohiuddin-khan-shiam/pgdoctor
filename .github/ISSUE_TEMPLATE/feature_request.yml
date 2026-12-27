@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest a new diagnostic query or anti-pattern entry.
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Diagnostic Goal
+    validations:
+      required: true
+  - type: textarea
+    id: dialect
+    attributes:
+      label: Target Dialect(s) and Catalog Views
+    validations:
+      required: false
